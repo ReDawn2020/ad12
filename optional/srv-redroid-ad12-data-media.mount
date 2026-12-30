@@ -1,0 +1,13 @@
+[Unit]
+Description=ad12 private writable media over shared read-only resources
+RequiresMountsFor=/srv/redroid/shared/media /srv/redroid/ad12/media-upper /srv/redroid/ad12/media-work
+Before=docker.service
+
+[Mount]
+What=overlay
+Where=/srv/redroid/ad12/data/media
+Type=overlay
+Options=lowerdir=/srv/redroid/shared/media,upperdir=/srv/redroid/ad12/media-upper,workdir=/srv/redroid/ad12/media-work,index=off,metacopy=on,redirect_dir=on,nodev,nosuid
+
+[Install]
+WantedBy=local-fs.target

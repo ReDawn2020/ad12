@@ -1,0 +1,72 @@
+name: ad12
+services:
+  ad12:
+    image: local/ad12:minimal-r16b
+    pull_policy: never
+    container_name: ad12
+    platform: linux/arm64
+    privileged: true
+    cgroup: private
+    mem_limit: 2048m
+    memswap_limit: 4096m
+    restart: "no"
+    stop_grace_period: 30s
+    ports:
+      - "127.0.0.1:25555:5555/tcp"
+    volumes:
+      - type: bind
+        source: /srv/redroid/ad12/data
+        target: /data
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /srv/redroid/ad12/build.prop
+        target: /system/build.prop
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /srv/redroid/ad12/init.redroid.adb.rc
+        target: /system/etc/init/hw/init.redroid.adb.rc
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /srv/redroid/ad12/adb_keys
+        target: /adb_keys
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /srv/redroid/ad12/framebus
+        target: /framebus
+        bind:
+          create_host_path: false
+    command:
+      - androidboot.redroid_width=1280
+      - androidboot.redroid_height=720
+      - androidboot.redroid_dpi=240
+      - androidboot.redroid_fps=30
+      - androidboot.redroid_framebus=both
+      - androidboot.redroid_net_ndns=1
+      - androidboot.redroid_net_dns1=${AD12_DNS:-223.5.5.5}
+      - ro.build.characteristics=tablet
+    labels:
+      icon: /img/ad12.svg
+    logging:
+      driver: json-file
+      options:
+        max-size: 8m
+        max-file: "3"
+x-casaos:
+  architectures: [arm64]
+  main: ad12
+  icon: /img/ad12.svg
+  category: Utilities
+  store_app_id: ad12
+  title:
+    en_us: ad12
+    zh_cn: ad12
+  tagline:
+    en_us: Android 13 for RK3588
+    zh_cn: RK3588 上的 Android 13
