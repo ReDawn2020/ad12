@@ -1,0 +1,23 @@
+[Unit]
+Description=Local FrameBus sockets for the unprivileged Gate process
+After=local-fs.target
+Before=docker.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -I /srv/redroid/ad12/runtime/bridge.py /srv/redroid/ad12/framebus /srv/redroid/ad12/gate-framebus 100
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/srv/redroid/ad12/gate-framebus
+RestrictAddressFamilies=AF_UNIX
+CapabilityBoundingSet=CAP_CHOWN CAP_FOWNER
+TasksMax=24
+MemoryMax=64M
+
+[Install]
+WantedBy=multi-user.target
