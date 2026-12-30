@@ -1,0 +1,37 @@
+name: ad12-amd64
+services:
+  ad12-amd64:
+    container_name: ad12-amd64
+    image: local/ad12:experimental-amd64
+    platform: linux/amd64
+    pull_policy: never
+    privileged: true
+    network_mode: none
+    cgroup: private
+    mem_limit: 4096m
+    restart: "no"
+    stop_grace_period: 30s
+    volumes:
+      - type: bind
+        source: /srv/redroid/ad12-amd64/data
+        target: /data
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /srv/redroid/ad12-amd64/adb_keys
+        target: /adb_keys
+        read_only: true
+        bind:
+          create_host_path: false
+    command:
+      - androidboot.redroid_width=1280
+      - androidboot.redroid_height=720
+      - androidboot.redroid_dpi=240
+      - androidboot.redroid_fps=30
+      - androidboot.redroid_gpu_mode=guest
+      - ro.build.characteristics=tablet
+    logging:
+      driver: json-file
+      options:
+        max-size: 8m
+        max-file: "3"

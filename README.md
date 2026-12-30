@@ -1,10 +1,15 @@
 # ad12
 
-在 RK3588 Linux 宿主上运行 Minimal R16b（Android 13）的部署示例。桌面提供打开碧蓝航线、打开设置和全部清除三个操作。默认横屏 1280×720、240 dpi、30 fps，容器内存上限为 2 GiB，启用 FrameBus 截图与输入。
+适用于 RK3588 和 x86-64 的 Android 13 容器镜像，提供认证 ADB root 和三按钮桌面。桌面可打开碧蓝航线、打开设置和全部清除。
+
+**[下载发布镜像](https://github.com/ReDawn2020/ad12/releases/tag/android13-v1) · [安装与验证](docs/releases.md)**
+
+- RK3588 ARM64 版基于 Minimal R16b，支持原生 FrameBus、1280×720、240 dpi、30 fps。
+- AMD64 实验版基于官方 ReDroid 13，使用独立的离线启动模板，暂不包含 FrameBus 和 MPP。
 
 ![ad12 桌面](docs/desktop.png)
 
-仓库只提供源码、部署文件和说明。请自行取得原始系统归档、合法的游戏安装包和资源。ADB 公钥、签名密钥、APK、账号、实例数据和其他应用的配置均由部署者在本地管理。
+镜像不含游戏、账号、授权公钥和运行数据。首次启动使用独立的空数据目录。使用发布镜像请按上方安装说明操作。下文保留从原始 ARM64 归档启动并另行安装桌面的方法。
 
 [接入 Gate 与 ALAS](docs/framebus.md) · [共享游戏资源](docs/shared-media.md) · [CasaOS 图标](docs/ad12.svg)
 
