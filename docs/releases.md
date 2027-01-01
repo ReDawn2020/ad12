@@ -1,11 +1,11 @@
 # 安装 Android 13 发布镜像
 
-从 [android13-v1](https://github.com/ReDawn2020/ad12/releases/tag/android13-v1) 下载对应架构的根文件系统和 `SHA256SUMS`。预置桌面首次启动会自动安装。独立 APK 供构建和核验使用。两个归档都不含游戏、账号、ADB 公钥或已有实例的运行数据。
+从 [android13-v1](https://github.com/ReDawn2020/Redroid-framebus/releases/tag/android13-v1) 下载对应架构的根文件系统和 `SHA256SUMS`。预置桌面首次启动会自动安装。独立 APK 供构建和核验使用。两个归档都不含游戏、账号、ADB 公钥或已有实例的运行数据。
 
 | 目标 | 归档 | 系统与图形 | 验证范围 |
 | --- | --- | --- | --- |
-| RK3588 ARM64 | [ad12-android13-r16b-arm64.tar.xz](https://github.com/ReDawn2020/ad12/releases/download/android13-v1/ad12-android13-r16b-arm64.tar.xz) | Minimal R16b，原生 FrameBus 截图和输入，可接板端 MPP | RK3588 上全新数据目录启动、认证 ADB root、桌面设置和全部清除、重启、Gate 视频和 ALAS 取帧 |
-| AMD64 实验版 | [ad12-android13-experimental-amd64.tar.xz](https://github.com/ReDawn2020/ad12/releases/download/android13-v1/ad12-android13-experimental-amd64.tar.xz) | 官方 ReDroid 13 x86-64 底包，保留其系统应用，默认使用软件图形，无 FrameBus 和 MPP | 隔离 QEMU 启动、默认 HOME、ADB 挑战和守护进程身份。尚未验证 Docker 实机、授权登录、游戏或物理 GPU |
+| RK3588 ARM64 | [ad12-android13-r16b-arm64.tar.xz](https://github.com/ReDawn2020/Redroid-framebus/releases/download/android13-v1/ad12-android13-r16b-arm64.tar.xz) | Minimal R16b，原生 FrameBus 截图和输入，可接板端 MPP | RK3588 上全新数据目录启动、认证 ADB root、桌面设置和全部清除、重启、Gate 视频和 ALAS 取帧 |
+| AMD64 实验版 | [ad12-android13-experimental-amd64.tar.xz](https://github.com/ReDawn2020/Redroid-framebus/releases/download/android13-v1/ad12-android13-experimental-amd64.tar.xz) | 官方 ReDroid 13 x86-64 底包，保留其系统应用，默认使用软件图形，无 FrameBus 和 MPP | 隔离 QEMU 启动、默认 HOME、ADB 挑战和守护进程身份。尚未验证 Docker 实机、授权登录、游戏或物理 GPU |
 
 ## 准备
 

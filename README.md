@@ -1,13 +1,15 @@
-# ad12
+# Redroid-framebus
+
+**FrameBus 源码说明：** 目前尚未确认 Minimal R16b 原版 FrameBus 服务端的源码仓库。原包提供的 `framebus.py` 和 `frameinput.py` 是客户端示例，镜像中的 `framebus-service.jar` 是已编译的截图服务。
 
 适用于 RK3588 和 x86-64 的 Android 13 容器镜像，提供认证 ADB root 和三按钮桌面。桌面可打开碧蓝航线、打开设置和全部清除。
 
-**[下载发布镜像](https://github.com/ReDawn2020/ad12/releases/tag/android13-v1) · [安装与验证](docs/releases.md)**
+**[下载发布镜像](https://github.com/ReDawn2020/Redroid-framebus/releases/tag/android13-v1) · [安装与验证](docs/releases.md)**
 
 - RK3588 ARM64 版基于 Minimal R16b，支持原生 FrameBus、1280×720、240 dpi、30 fps。
 - AMD64 实验版基于官方 ReDroid 13，使用独立的离线启动模板，暂不包含 FrameBus 和 MPP。
 
-![ad12 桌面](docs/desktop.png)
+![Redroid-framebus 桌面](docs/desktop.png)
 
 镜像不含游戏、账号、授权公钥和运行数据。首次启动使用独立的空数据目录。使用发布镜像请按上方安装说明操作。下文保留从原始 ARM64 归档启动并另行安装桌面的方法。
 
